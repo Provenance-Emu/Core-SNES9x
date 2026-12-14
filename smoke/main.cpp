@@ -80,6 +80,14 @@ static void samples_available(void *) {
     }
 }
 
+// Full-brightness CGRAM red ($001F) in RGB565.
+static const uint16 red = 0xF800;
+
+static void expect_red() {
+    for (uint16 p : frame)
+        if (p != red) fail(5, "the backdrop is not red");
+}
+
 static void run_frame() {
     frame_samples = 0;
     sample_min = INT16_MAX;
@@ -155,15 +163,13 @@ int main() {
     for (int i = 0; i < 60; i++) {
         run_frame();
         if (i >= 2 && frame_samples == 0) fail(6, "a frame had no audio");
+        if (frame_samples && (sample_min != 0 || sample_max != 0)) fail(7, "the silent APU made noise");
+        if (i >= 1) expect_red();
         total += frame_samples;
     }
-    // The backdrop is CGRAM colour 0, red, across the whole picture.
-    for (uint16 p : frame)
-        if ((p >> 11) < 0x18 || (p & 0x07FF) != 0) fail(5, "the backdrop is not red");
     const double seconds = 60.0 / 60.0988;
     if (total < sample_rate * seconds * 0.97 || total > sample_rate * seconds * 1.03)
         fail(6, "60 frames do not match the sample rate");
-    if (sample_min != 0 || sample_max != 0) fail(7, "the silent APU made noise");
 
     // A state saved now must replay the next frames' video and RAM exactly.
     const uint32 state_size = S9xFreezeSize();
@@ -175,6 +181,7 @@ int main() {
     bool counted = false;
     for (int i = 0; i < 10; i++) {
         run_frame();
+        expect_red();
         expected.push_back({frame_width, frame_height, frame,
                             std::vector<uint8>(Memory.RAM, Memory.RAM + sizeof(Memory.RAM))});
         counted |= memcmp(&expected.back().ram[0x10], &saved_ram[0x10], 1) != 0;
