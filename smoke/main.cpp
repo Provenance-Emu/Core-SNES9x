@@ -17,6 +17,9 @@
 #include <string>
 #include <vector>
 
+// CMemory::RAM is the 128 KiB work RAM array itself, so sizeof covers all of it.
+static_assert(sizeof(Memory.RAM) == 0x20000, "work RAM is an inline array");
+
 static void fail(int code, const char *what) {
     fprintf(stderr, "smoke: %s\n", what);
     exit(code);
