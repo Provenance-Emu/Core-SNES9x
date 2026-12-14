@@ -13,9 +13,9 @@ permissions:
 
 jobs:
   bump:
-    uses: Provenance-Emu/.github/.github/workflows/bump-engine.yml@75aaed3990e86a2a41a0b08b965bdddbb7a2a066
+    uses: Provenance-Emu/.github/.github/workflows/bump-engine.yml@b073dbc125e41494085dfaf425693d7043c05760
     permissions:
       contents: write
       actions: write
     with:
-      tooling-ref: 75aaed3990e86a2a41a0b08b965bdddbb7a2a066
+      tooling-ref: b073dbc125e41494085dfaf425693d7043c05760
