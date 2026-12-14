@@ -1,0 +1,21 @@
+name: Engine sync
+
+# Daily: moves the snes9x submodule to the tip of Provenance-Emu/snes9x
+# (upstream snes9xgit/snes9x + Provenance patches, merged by that fork's own
+# workflow an hour earlier) and releases it as the next patch version.
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: Provenance-Emu/.github/.github/workflows/bump-engine.yml@f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
+    permissions:
+      contents: write
+      actions: write
+    with:
+      tooling-ref: f0590c2c5861a95280747f53ce0b0dbc5d78f1a6
