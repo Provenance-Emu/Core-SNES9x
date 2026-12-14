@@ -12,7 +12,7 @@ let package = Package(
         .binaryTarget(
             name: "libsnes9x",
             url: "https://github.com/Provenance-Emu/Core-SNES9x/releases/download/v0.1.0/libsnes9x.xcframework.zip",
-            checksum: "523c12eeb5e67905e80191332a9b10cb0ca71c68a8f5a1aa892c5f65246b84e5"
+            checksum: "1d97dc8d742116411a7896eb35f9fc236945475e085bf467fe90e41d4ffb2b98"
         )
     ]
 )
